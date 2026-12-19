@@ -13,6 +13,11 @@ jobs:
         run: |
           mkdir -p app/src/main/java/com/pixel/quicktoggle
 
+          cat << 'EOF' > gradle.properties
+          android.useAndroidX=true
+          android.suppressUnsupportedCompileSdk=35
+          EOF
+
           cat << 'EOF' > settings.gradle.kts
           pluginManagement {
               repositories { google(); mavenCentral(); gradlePluginPortal() }
